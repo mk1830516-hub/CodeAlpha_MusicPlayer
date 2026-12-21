@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wave Music Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Wave</h1>
+    <button class="icon" id="theme" aria-label="Toggle dark mode">&#9680;</button>
+  </header>
+
+  <main>
+    <section class="card now" id="now">
+      <div class="art" id="art"><span id="artLetter">W</span></div>
+      <h2 id="title">Title</h2>
+      <p class="artist" id="artist">Artist</p>
+      <canvas id="viz" width="400" height="70" aria-hidden="true"></canvas>
+
+      <div class="bar">
+        <span id="current">0:00</span>
+        <input type="range" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="icon sm" id="shuffle" aria-pressed="false" aria-label="Shuffle">&#8644;</button>
+        <button class="icon" id="prev" aria-label="Previous song">&#9198;</button>
+        <button id="play" aria-label="Play">&#9654;</button>
+        <button class="icon" id="next" aria-label="Next song">&#9197;</button>
+        <button class="icon sm" id="repeat" aria-label="Repeat off">&#10227;</button>
+      </div>
+
+      <div class="extras">
+        <div class="vol">
+          <button class="icon sm" id="mute" aria-label="Mute">&#128266;</button>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+        </div>
+        <button class="icon sm" id="fav" aria-pressed="false" aria-label="Favorite">&#9825;</button>
+      </div>
+      <div class="extras">
+        <label>Speed
+          <select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
+        </label>
+        <label>Sleep
+          <select id="sleep"><option value="0">Off</option><option value="1">1 min</option><option value="5">5 min</option><option value="15">15 min</option></select>
+        </label>
+        <button class="chip" id="auto" aria-pressed="true">Autoplay on</button>
+      </div>
+    </section>
+
+    <section class="card list">
+      <input type="search" id="search" placeholder="Search songs or artists" aria-label="Search songs">
+      <div class="tabs">
+        <button class="chip" id="tabAll" aria-pressed="true">All songs</button>
+        <button class="chip" id="tabFav" aria-pressed="false">Favorites</button>
+      </div>
+      <ul id="playlist"></ul>
+      <p class="empty" id="empty" hidden>No songs found.</p>
+      <p class="hint">Keys: Space play, &larr;/&rarr; seek, Shift+&larr;/&rarr; prev/next, &uarr;/&darr; volume, M mute, S shuffle, F favorite</p>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
